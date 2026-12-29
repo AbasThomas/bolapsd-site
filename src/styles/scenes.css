@@ -1,0 +1,817 @@
+/* ---------- Opening line-up ---------- */
+.film-hero {
+  position: relative;
+  height: 280svh;
+  background: #000;
+  --ui: 1;
+  --p: 0;
+}
+.still .film-hero {
+  height: 100svh;
+}
+.film-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  color: #fff;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.film-pin:active {
+  cursor: grabbing;
+}
+.film-moved .film-pin {
+  cursor: default;
+}
+.film-pin > :is(canvas, img) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+.film-pin > canvas[hidden] {
+  display: none;
+}
+.film-pin::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 34svh;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.78), transparent);
+  opacity: var(--ui);
+  pointer-events: none;
+}
+.film-ui {
+  position: absolute;
+  z-index: 2;
+  inset: auto var(--pad) clamp(16px, 2.6vw, 34px);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 22px;
+  opacity: var(--ui);
+}
+.film-ui > * {
+  visibility: hidden;
+}
+.film-moved .film-ui {
+  pointer-events: none;
+}
+.film-name {
+  justify-self: start;
+  display: grid;
+  gap: 6px;
+}
+.film-name b {
+  font: 480 clamp(1.7rem, 3.3vw, 3.3rem) / 1 var(--display);
+  font-stretch: 122%;
+  letter-spacing: -0.02em;
+  animation: pulled-in 0.9s var(--snap) backwards;
+}
+.film-name span {
+  animation: rise 0.7s 0.15s backwards;
+}
+@keyframes pulled-in {
+  from {
+    font-stretch: 55%;
+    opacity: 0;
+  }
+}
+.film-shop {
+  min-width: 170px;
+}
+.film-kits {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(6px, 1vw, 16px);
+  /* The sound button keeps the corner. */
+  margin-right: 176px;
+}
+.film-kits button {
+  position: relative;
+  min-height: 56px;
+  text-align: left;
+  color: rgb(255 255 255 / 0.62);
+  transition: color 0.3s;
+}
+.film-kits button:is(:hover, [aria-pressed='true']) {
+  color: #fff;
+}
+.film-kits button::before,
+.film-kits button::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 6px;
+  height: 3px;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 0.3);
+}
+.film-kits button::after {
+  background: rgb(var(--c));
+  box-shadow: 0 0 18px rgb(var(--c));
+  transform-origin: 0 50%;
+  scale: 0 1;
+}
+.film-kits button[aria-pressed='true']::after {
+  scale: var(--p) 1;
+}
+
+/* ---------- Pieces in the dark ---------- */
+.turn {
+  position: relative;
+  height: 112svh;
+  min-height: 620px;
+  overflow: hidden;
+}
+.turn-word {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  width: auto;
+  top: 45%;
+  translate: 0 -50%;
+}
+.turn-ring {
+  position: absolute;
+  inset: 0;
+  perspective: 1500px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.turn-ring.dragging {
+  cursor: grabbing;
+}
+.turn-ring ul {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.turn-item {
+  --on: 0;
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: min(74svh, 86vw);
+  will-change: transform;
+}
+.turn-item .cutout canvas {
+  filter: brightness(calc(0.3 + 0.7 * var(--on)));
+}
+.turn-foot {
+  position: absolute;
+  z-index: 20;
+  inset: auto calc(var(--pad) + 80px) clamp(28px, 4svh, 56px) var(--pad);
+  display: flex;
+  align-items: end;
+  gap: 10px;
+}
+.turn-foot p {
+  display: grid;
+  gap: 6px;
+  margin-right: auto;
+}
+.turn-foot p a {
+  font: 480 clamp(1.5rem, 2.7vw, 2.7rem) / 1.02 var(--display);
+  font-stretch: 122%;
+  letter-spacing: -0.02em;
+  animation: pulled-in 0.8s var(--snap) backwards;
+}
+.turn-foot p span {
+  color: #e2dfd9;
+  animation: rise 0.7s 0.1s backwards;
+}
+
+/* ---------- The polo, sewn ---------- */
+.sew {
+  position: relative;
+  height: 980svh;
+}
+.sew-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: #000;
+}
+.sew-cloth,
+.sew-kit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sew-cloth[hidden] {
+  display: none;
+}
+.sew-kit {
+  overflow: visible;
+  pointer-events: none;
+}
+.sew-flat {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.sew-needle {
+  will-change: transform;
+}
+.sew-thread {
+  fill: none;
+  stroke: #f7f4ee;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  filter: drop-shadow(7px 12px 5px rgb(0 0 0 / 0.55));
+}
+.sew-glow {
+  position: absolute;
+  left: -90px;
+  top: -90px;
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(closest-side, rgb(255 235 215 / 0.5), rgb(255 200 180 / 0.12) 45%, transparent);
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+}
+.sew-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.86), rgb(0 0 0 / 0.3) 22%, transparent 42%, transparent 86%, rgb(0 0 0 / 0.5));
+  pointer-events: none;
+}
+.sew-title {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  font-size: min(12.4vw, 25svh);
+  font-weight: 480;
+  font-stretch: 118%;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.sew-title b {
+  font-weight: inherit;
+  overflow: hidden;
+  padding: 0.04em 0.04em 0.14em;
+  margin-bottom: -0.12em;
+}
+.sew-title span {
+  display: block;
+}
+.sew-sub {
+  position: absolute;
+  left: var(--pad);
+  bottom: clamp(26px, 6svh, 70px);
+  max-width: min(17ch, 78vw);
+  font: 460 clamp(1.7rem, 3.9vw, 4rem) / 1.04 var(--display);
+  font-stretch: 108%;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.sew-sub span {
+  display: inline-block;
+  white-space: pre;
+  animation: rise 0.7s calc(var(--i) * 0.055s) backwards;
+}
+.sew-end {
+  position: absolute;
+  inset: auto var(--pad) clamp(26px, 6svh, 70px);
+  display: grid;
+  justify-items: center;
+  gap: 26px;
+  text-align: center;
+}
+.sew-end p {
+  font: 480 clamp(2.2rem, 6.6vw, 7rem) / 0.95 var(--display);
+  font-stretch: 124%;
+  letter-spacing: -0.03em;
+}
+
+/* ---------- Fitting room ---------- */
+.fit {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  overflow: hidden;
+  /* Heights of the three rails. */
+  --h1: 15svh;
+  --h2: 45svh;
+  --h3: 11.5svh;
+}
+.fit-title {
+  position: absolute;
+  z-index: 2;
+  left: var(--pad);
+  top: calc(var(--head) + 26px);
+  font-size: clamp(2rem, 4.2vw, 4.4rem);
+  font-weight: 470;
+  max-width: 6ch;
+  line-height: 0.95;
+  pointer-events: none;
+}
+.fit-room {
+  display: grid;
+  align-content: center;
+  padding-top: calc(var(--head) * 0.6);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.fit-room:active {
+  cursor: grabbing;
+}
+.fit-rail {
+  position: relative;
+  perspective: 1300px;
+}
+.fit-head {
+  height: var(--h1);
+}
+.fit-body {
+  height: var(--h2);
+  margin: 0.8svh 0 1.4svh;
+}
+.fit-extra {
+  height: var(--h3);
+}
+.fit-item {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 100%;
+  width: 100%;
+  pointer-events: none;
+}
+.fit-item canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.fit-item {
+  max-width: min(calc(var(--h2) * 1.22), 86vw);
+}
+.fit-head canvas {
+  object-position: 50% 100%;
+}
+.fit-body canvas {
+  object-position: 50% 0;
+}
+.fit-item canvas[data-ready] {
+  opacity: 1;
+}
+.fit-rail .ring {
+  position: absolute;
+  z-index: 30;
+  top: 50%;
+  margin-top: -30px;
+  left: calc(50% + min(47vw, var(--h2) * 1.02));
+}
+.fit-rail .ring[data-way='prev'] {
+  left: auto;
+  right: calc(50% + min(47vw, var(--h2) * 1.02));
+}
+.fit-head .ring,
+.fit-extra .ring {
+  scale: 0.8;
+  left: calc(50% + var(--h2) * 0.62);
+}
+.fit-head .ring[data-way='prev'],
+.fit-extra .ring[data-way='prev'] {
+  left: auto;
+  right: calc(50% + var(--h2) * 0.62);
+}
+.fit-dock {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 20px clamp(24px, 5vw, 90px);
+  padding: 22px calc(var(--pad) + 80px) clamp(16px, 2.6vw, 34px) var(--pad);
+}
+.fit-dock ul {
+  display: grid;
+  gap: 4px;
+}
+.fit-dock li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 14px;
+}
+.fit-dock li a {
+  font: 480 1.15rem/1.35 var(--display);
+  font-stretch: 112%;
+}
+.fit-dock li:nth-child(2) a {
+  font-size: clamp(1.4rem, 2.1vw, 2.1rem);
+  line-height: 1.15;
+}
+.fit-dock li a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.fit-dock li span {
+  color: #e2dfd9;
+}
+.fit-buy {
+  display: grid;
+  gap: 14px;
+  justify-items: end;
+}
+.fit-size {
+  display: flex;
+  gap: 6px;
+}
+.fit-size[hidden] {
+  display: none;
+}
+.fit-size button {
+  min-width: 48px;
+  height: 48px;
+  padding: 0 8px;
+  border-radius: 99px;
+  font: 500 0.95rem/1 var(--display);
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.4);
+  background: rgb(0 0 0 / 0.25);
+  animation: rise 0.5s calc(var(--i) * 0.04s) backwards;
+  transition: background-color 0.2s;
+}
+.fit-size button:hover {
+  background: rgb(255 255 255 / 0.22);
+}
+.fit-size button[aria-pressed='true'] {
+  background: #f4f2ee;
+  color: #000;
+}
+.fit-size[data-ask='true'] button {
+  animation: twang 0.4s;
+  box-shadow: inset 0 0 0 1.5px #fff;
+}
+.fit-do {
+  display: flex;
+  gap: 10px;
+}
+.fit-do .btn-full {
+  min-width: 270px;
+}
+.fit-said {
+  min-height: 1.5em;
+}
+.fit-said:empty {
+  display: none;
+}
+
+/* ---------- Beat machine ---------- */
+.beat {
+  position: relative;
+  min-height: 118svh;
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+}
+.beat-pic {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-position: 50% 24%;
+  opacity: 0.38;
+  -webkit-mask: linear-gradient(transparent, #000 30%, #000 55%, transparent);
+  mask: linear-gradient(transparent, #000 30%, #000 55%, transparent);
+}
+.beat-in {
+  position: relative;
+  padding: 90px var(--pad);
+  display: grid;
+  grid-template-columns: minmax(330px, 5fr) 7fr;
+  grid-template-rows: auto 1fr;
+  gap: 34px clamp(30px, 5vw, 90px);
+  align-items: start;
+}
+.beat-in header {
+  display: grid;
+  gap: 16px;
+  align-self: end;
+}
+.beat-in h2 {
+  font-size: clamp(2.2rem, 4.5vw, 5rem);
+  font-weight: 460;
+  max-width: 11ch;
+}
+.beat-in header p {
+  font-size: 1.15rem;
+}
+.beat-side {
+  display: grid;
+  gap: 20px;
+  max-width: 540px;
+}
+.beat-inst li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  border-top: 1px solid var(--hair);
+}
+.beat-inst button {
+  min-height: 46px;
+  text-align: left;
+  color: #d5d2cc;
+}
+.beat-inst button:first-child {
+  position: relative;
+  padding-left: 30px;
+  font: 460 1.12rem/1 var(--display);
+  font-stretch: 90%;
+  border-radius: 8px;
+  transition:
+    font-stretch 0.5s var(--snap),
+    color 0.2s;
+}
+.beat-inst button:first-child::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: rgb(var(--c));
+}
+.beat-inst li[data-on='true'] button:first-child,
+.beat-inst button:first-child:hover {
+  color: #fff;
+  font-stretch: 128%;
+}
+.beat-inst li[data-on='true'] button:first-child::before {
+  box-shadow: 0 0 0 4px rgb(var(--c) / 0.35);
+}
+.beat-inst li[data-muted='true'] button:first-child {
+  opacity: 0.4;
+}
+.beat-inst button:last-child {
+  padding: 0 6px 0 20px;
+}
+.beat-inst button:last-child:is(:hover, [aria-pressed='true']) {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.beat-clear {
+  justify-self: start;
+  min-height: 44px;
+}
+.dial {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: center;
+  justify-self: center;
+  width: min(100%, 90svh);
+  aspect-ratio: 1;
+}
+.dial svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  user-select: none;
+}
+.dial-pad {
+  fill: rgb(255 255 255 / 0.09);
+  cursor: pointer;
+  outline: none;
+  transition: fill 0.2s;
+}
+.dial-pad[data-beat='true'] {
+  fill: rgb(255 255 255 / 0.18);
+}
+.dial-pad:hover {
+  fill: rgb(var(--c) / 0.45);
+}
+.dial-pad:focus-visible {
+  stroke: #fff;
+  stroke-width: 2;
+}
+.dial-pad[aria-pressed='true'] {
+  fill: rgb(var(--c));
+}
+g[data-on='false'] > .dial-pad[aria-pressed='true'] {
+  fill: rgb(var(--c) / 0.78);
+}
+g[data-muted='true'] > .dial-pad[aria-pressed='true'] {
+  fill: rgb(var(--c) / 0.2);
+}
+.dial-pad.hit {
+  animation: struck 0.45s ease-out;
+}
+@keyframes struck {
+  from {
+    fill: #fff;
+    filter: drop-shadow(0 0 9px rgb(var(--c)));
+  }
+}
+.dial-hand {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.dial[data-playing='true'] .dial-hand {
+  opacity: 1;
+}
+.dial-wave {
+  fill: none;
+  stroke: rgb(var(--lamp));
+  stroke-width: 2.5;
+  opacity: 0;
+  pointer-events: none;
+}
+.dial-core {
+  --hit: 0;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 29%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  scale: calc(1 + var(--hit) * 0.09);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 6%;
+  background: #f4f2ee;
+  color: #000;
+  box-shadow: 0 0 calc(20px + var(--hit) * 130px) rgb(var(--lamp) / calc(0.35 + var(--hit)));
+  transition: background-color 0.25s;
+}
+.dial-core i {
+  width: 52%;
+  aspect-ratio: 1;
+  background: currentColor;
+  -webkit-mask: var(--bird) center / contain no-repeat;
+  mask: var(--bird) center / contain no-repeat;
+}
+.dial-core span {
+  font: 540 clamp(0.95rem, 1.3vw, 1.25rem) / 1 var(--display);
+  font-stretch: 120%;
+}
+.dial-core:hover {
+  background: #fff;
+}
+
+@media (max-width: 899px) {
+  .film-hero {
+    height: 240svh;
+  }
+  .film-ui {
+    gap: 12px;
+  }
+  .film-shop {
+    min-width: 0;
+  }
+  .film-kits {
+    margin-right: 142px;
+    font-size: 0.9rem;
+  }
+  .film-kits button {
+    min-height: 50px;
+  }
+  .turn {
+    height: 100svh;
+  }
+  .turn-word {
+    top: 40%;
+  }
+  .turn-item {
+    top: 41%;
+  }
+  .turn-foot {
+    inset: auto calc(var(--pad) + 60px) 20px var(--pad);
+    flex-wrap: wrap;
+  }
+  .turn-foot p {
+    width: 100%;
+    margin: 0 0 6px;
+  }
+  .sew {
+    height: 860svh;
+  }
+  .sew-title {
+    font-size: 14.6vw;
+    font-stretch: 100%;
+  }
+  .sew-sub {
+    right: calc(var(--pad) + 60px);
+    font-size: 1.75rem;
+  }
+  .sew-end {
+    bottom: 90px;
+  }
+  .sew-end p {
+    font-size: 11.5vw;
+  }
+  .fit {
+    --h1: 11.5svh;
+    --h2: min(33svh, 76vw);
+    --h3: 8.5svh;
+  }
+  .fit-title {
+    max-width: none;
+    top: calc(var(--head) + 12px);
+    font-size: 1.7rem;
+  }
+  .fit-room {
+    padding-top: calc(var(--head) + 46px);
+  }
+  .fit-rail .ring[data-way] {
+    left: auto;
+    right: 10px;
+    margin-top: -26px;
+    scale: 0.86;
+  }
+  .fit-rail .ring[data-way='prev'] {
+    right: auto;
+    left: 10px;
+  }
+  .fit-dock {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px var(--pad) 84px;
+    gap: 14px;
+  }
+  .fit-dock li a {
+    font-size: 1rem;
+  }
+  .fit-dock li:nth-child(2) a {
+    font-size: 1.35rem;
+  }
+  .fit-dock li span {
+    font-size: 0.94rem;
+  }
+  .fit-buy {
+    justify-items: stretch;
+  }
+  .fit-size button {
+    flex: 1;
+    min-width: 0;
+    height: 46px;
+    font-size: 0.86rem;
+  }
+  .fit-do .btn-full {
+    flex: 1;
+    min-width: 0;
+  }
+  .beat-in {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    padding-block: 80px 96px;
+    gap: 26px;
+  }
+  .beat-in h2 {
+    font-size: 10.4vw;
+  }
+  .dial {
+    grid-column: 1;
+    grid-row: auto;
+    width: min(100%, 60svh);
+  }
+  .beat-side {
+    max-width: none;
+    grid-row: 3;
+  }
+  .beat .dial {
+    grid-row: 2;
+  }
+}
+@media (max-height: 760px) and (min-width: 900px) {
+  .fit {
+    --h1: 13svh;
+    --h2: 40svh;
+    --h3: 11svh;
+  }
+}
+@media (max-width: 899px) {
+  /* The corner belongs to the sound button. */
+  .fit-do {
+    padding-right: 58px;
+  }
+  .fit-do .btn {
+    padding-inline: 16px;
+  }
+}

@@ -1,0 +1,461 @@
+/* ---------- Controls ---------- */
+/* One family: the round of the emblem, the wide letters of the wordmark, and light that fills
+   from the point you touch. */
+.btn {
+  --x: 50%;
+  --y: 50%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 56px;
+  padding: 8px 30px 9px;
+  border-radius: 99px;
+  font: 520 0.98rem/1.15 var(--display);
+  font-stretch: 112%;
+  letter-spacing: -0.005em;
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.55);
+  background: rgb(0 0 0 / 0.28);
+  transition:
+    color 0.25s,
+    scale 0.35s var(--snap),
+    box-shadow 0.3s,
+    font-stretch 0.5s var(--snap);
+}
+.btn::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: var(--x);
+  top: var(--y);
+  width: 260%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f4f2ee;
+  translate: -50% -50%;
+  scale: 0;
+  transition: scale 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.btn-full {
+  background: #f4f2ee;
+  color: #000;
+  box-shadow: none;
+}
+.btn-full::before {
+  background: rgb(var(--lamp));
+}
+@media (hover: hover) {
+  .btn:hover {
+    color: #000;
+    font-stretch: 122%;
+  }
+  .btn-full:hover {
+    background: #f4f2ee;
+    color: #fff;
+    box-shadow: 0 0 44px rgb(var(--lamp) / 0.75);
+  }
+  .btn:hover::before {
+    scale: 1;
+  }
+}
+.btn:active {
+  scale: 0.96;
+}
+.ring {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.5);
+  background: rgb(0 0 0 / 0.28);
+  transition:
+    background-color 0.25s,
+    color 0.25s,
+    box-shadow 0.25s,
+    scale 0.35s var(--snap);
+}
+.ring svg {
+  width: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: translate 0.4s var(--snap);
+}
+@media (hover: hover) {
+  .ring:hover {
+    background: #f4f2ee;
+    color: #000;
+    box-shadow: 0 0 0 5px rgb(255 255 255 / 0.16);
+  }
+  .ring:hover svg {
+    translate: 3px 0;
+  }
+  .ring[data-way='prev']:hover svg {
+    translate: -3px 0;
+  }
+}
+.ring:active {
+  scale: 0.9;
+}
+.ring:disabled {
+  opacity: 0.3;
+}
+:is(.btn, .ring, .sound, .seg button):focus-visible {
+  outline-offset: 4px;
+}
+/* A row of choices in one capsule */
+.seg {
+  display: flex;
+  padding: 5px;
+  border-radius: 99px;
+  background: rgb(0 0 0 / 0.42);
+  box-shadow: inset 0 0 0 1px var(--hair);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.seg button {
+  flex: 1 0 auto;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 99px;
+  white-space: nowrap;
+  color: #d5d2cc;
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+.seg button:hover {
+  color: #fff;
+}
+.seg button[aria-pressed='true'] {
+  background: #f4f2ee;
+  color: #000;
+}
+.slide {
+  display: grid;
+  gap: 4px;
+}
+.slide input {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 40px;
+  margin: 0;
+  background: linear-gradient(90deg, #f4f2ee calc(var(--v) * 100%), rgb(255 255 255 / 0.24) 0) center / 100% 3px no-repeat;
+  cursor: grab;
+}
+.slide input:active {
+  cursor: grabbing;
+}
+.slide input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 7px solid #f4f2ee;
+  background: #000;
+  box-shadow: 0 0 calc(var(--v) * 30px) rgb(255 255 255 / 0.8);
+}
+.slide input::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 7px solid #f4f2ee;
+  background: #000;
+}
+
+/* Sound, always in the corner */
+.sound {
+  position: fixed;
+  z-index: 60;
+  right: var(--pad);
+  bottom: clamp(16px, 2.6vw, 34px);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 56px;
+  min-width: 56px;
+  border-radius: 99px;
+  background: rgb(0 0 0 / 0.62);
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.55);
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+.sound:hover {
+  background: #f4f2ee;
+  color: #000;
+}
+.sound span {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font: 520 0.95rem/1 var(--display);
+  font-stretch: 110%;
+  transition:
+    max-width 0.6s var(--snap),
+    padding 0.6s var(--snap);
+}
+.sound:is([data-open='true'], :hover, :focus-visible):not([data-on='true']) span {
+  max-width: 120px;
+  padding-left: 22px;
+}
+.sound i {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 56px;
+  height: 56px;
+}
+.sound b {
+  width: 3px;
+  height: 22px;
+  border-radius: 3px;
+  background: currentColor;
+  scale: 1 0.3;
+}
+.sound[data-on='true'] b {
+  animation: level 0.9s infinite alternate ease-in-out;
+}
+.sound b:nth-child(2) { animation-duration: 0.62s !important; }
+.sound b:nth-child(3) { animation-duration: 0.74s !important; }
+.sound b:nth-child(4) { animation-duration: 0.53s !important; }
+@keyframes level {
+  from { scale: 1 0.25; }
+  to { scale: 1 1; }
+}
+.sound svg {
+  width: 26px;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Names set like posters */
+.poster {
+  width: 100%;
+  font-family: var(--display);
+  font-weight: 560;
+  line-height: 0.86;
+  letter-spacing: -0.025em;
+  text-align: center;
+  color: #f4f2ee;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+}
+.poster[data-set] {
+  opacity: 1;
+}
+.poster > div {
+  clip-path: inset(0 -6vw);
+  display: flex;
+  justify-content: center;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.poster span {
+  flex: none;
+  white-space: nowrap;
+  font-stretch: var(--w, 100%);
+}
+.poster[data-set] span {
+  animation: pulled 1.15s calc(var(--i) * 0.09s) var(--snap) backwards;
+}
+@keyframes pulled {
+  from {
+    font-stretch: 50%;
+    translate: 0 105%;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 0.7em;
+    filter: blur(8px);
+  }
+}
+@media (max-width: 899px) {
+  .btn {
+    min-height: 54px;
+    padding-inline: 24px;
+  }
+  .ring {
+    width: 52px;
+    height: 52px;
+  }
+  .sound,
+  .sound i {
+    height: 50px;
+    min-width: 50px;
+  }
+  .sound i {
+    width: 50px;
+  }
+}
+
+/* ---------- The same family across the shop, drawers and forms ---------- */
+.shop-cats.seg {
+  gap: 0;
+  max-width: 100%;
+}
+.shop-cats.seg button,
+.shop-cats.seg button:is(:hover, [aria-pressed='true']) {
+  background-image: none;
+}
+.shop-cats.seg button[aria-pressed='true'] {
+  color: #000;
+}
+.shop-bar {
+  align-items: center;
+  row-gap: 8px;
+  margin-top: 28px;
+}
+.tick input {
+  appearance: none;
+  position: relative;
+  width: 46px;
+  height: 26px;
+  margin: 0;
+  border-radius: 99px;
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.55);
+  cursor: pointer;
+  transition: background-color 0.25s;
+}
+.tick input::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 5px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #f4f2ee;
+  transition: translate 0.35s var(--snap);
+}
+.tick input:checked {
+  background: rgb(var(--lamp));
+}
+.tick input:checked::after {
+  translate: 20px 0;
+}
+.tile-info {
+  gap: 4px 12px;
+  padding-top: 14px;
+}
+.tile-info a {
+  font: 480 1.06rem/1.2 var(--display);
+  font-stretch: 100%;
+  letter-spacing: -0.01em;
+  transition: font-stretch 0.5s var(--snap);
+}
+.tile:hover .tile-info a {
+  font-stretch: 116%;
+}
+.tile-big .tile-info a {
+  font-size: 1.5rem;
+}
+.tile-big .tile-pic {
+  border-radius: 26px;
+}
+.grid {
+  row-gap: clamp(40px, 5vw, 84px);
+}
+/* Each piece's own lamp comes on as it is reached. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not(.still) .tile {
+      animation: lampon linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
+  }
+}
+@keyframes lampon {
+  from {
+    opacity: 0;
+    translate: 0 70px;
+  }
+}
+:is(.quick-angles, .prod-angles) button {
+  border-radius: 12px;
+}
+.film-play {
+  border-radius: 99px;
+  padding: 18px 34px;
+  font: 520 1rem/1 var(--display);
+  font-stretch: 112%;
+}
+.film button {
+  border-radius: 24px;
+}
+form.check .field input {
+  border-radius: 14px;
+  height: 58px;
+  padding: 0 18px;
+}
+.check-ready pre {
+  border-radius: 14px;
+}
+.bag-pic {
+  border-radius: 14px;
+}
+.head-nav {
+  font-size: 1.04rem;
+}
+.shop-bar::before {
+  background: linear-gradient(rgb(0 0 0 / 0.96) 68%, transparent);
+}
+@media (min-width: 900px) {
+  .shop-cats.seg button {
+    padding-inline: clamp(10px, 1vw, 18px);
+    min-height: 42px;
+  }
+  .shop-tools {
+    gap: 0 16px;
+    white-space: nowrap;
+  }
+}
+
+/* ---------- Concept mode ---------- */
+.head-home {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.head-concept {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  font-size: 0.94rem;
+  color: #e2dfd9;
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 0.4);
+  text-underline-offset: 0.3em;
+}
+.head-concept:hover {
+  color: #fff;
+}
+.foot-concept {
+  max-width: 60ch;
+  padding-bottom: 34px;
+}
+.check-out {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+@media (max-width: 899px) {
+  .head-home {
+    gap: 8px;
+  }
+  .head-concept {
+    font-size: 0.8rem;
+  }
+}
