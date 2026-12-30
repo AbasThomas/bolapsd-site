@@ -48,7 +48,7 @@ The opening photograph (red League Polo, green light) was supplied by the client
 
 ## Facts behind the new scenes
 
-- **Beat**: OriginalShift reports he made beats during the lockdown years, before the label. The four grooves, chords and sounds on the site are ours, not his music.
+- **Spray wall**: OriginalShift reports that ThatBoyPNG airbrushes each Chopper Belt, so every belt is a single work. The wall uses the official emblem and wordmark as stencils; it shows no product and is not his artwork.
 - **Emblem**: the Basement set included a large 3D emblem (OriginalShift pictures). The site builds its version from the official logo file.
 - **The years**: only pictures with a dated source are used. Summer 2026 photographs come from Simon Says Drip; Basement 2025 carries its year in the image.
 - **Fitting room**: real pieces at one common width. It shows how a look goes together, not true relative size.

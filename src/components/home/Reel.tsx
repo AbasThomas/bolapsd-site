@@ -39,7 +39,9 @@ export function Reel() {
       const paint = () => {
         const tall = innerWidth < innerHeight
         const [W, H] = [pin.clientWidth, pin.clientHeight]
-        const T = tall ? H : W
+        // On a phone the last strip runs on under the bar at the bottom.
+        const under = tall ? parseFloat(getComputedStyle(pin).paddingBottom) || 0 : 0
+        const T = tall ? H - under : W
         const slim = tall ? 0.088 : 0.066
         // Slits, then equal doors, then one door at a time.
         const wide = ease(part(s.p, 0.02, 0.17))
@@ -61,14 +63,14 @@ export function Reel() {
           const at = from * T + (cell * T - size) / 2
           from += cell
           it.style.transform = tall ? `translate3d(0,${at}px,0)` : `translate3d(${at}px,0,0)`
-          it.style[tall ? 'height' : 'width'] = Math.ceil(size) + 1 + 'px'
+          it.style[tall ? 'height' : 'width'] = Math.ceil(size) + 1 + (i === N - 1 ? under * wide : 0) + 'px'
           it.style[tall ? 'width' : 'height'] = '100%'
           it.style.setProperty('--o', o.toFixed(3))
           it.style.setProperty('--w', wide.toFixed(3))
           it.style.setProperty('--f', focus.toFixed(3))
           it.style.zIndex = String(Math.round(o * 5))
         })
-        pin.style.setProperty('--full', (tall ? H : W) * (1 - (N - 1) * slim) + 'px')
+        pin.style.setProperty('--full', T * (1 - (N - 1) * slim) + 'px')
         const gone = part(s.p, 0.03, 0.15)
         word.style.opacity = String(1 - gone)
         word.style.transform = `scale(${1 + gone * 0.5})`

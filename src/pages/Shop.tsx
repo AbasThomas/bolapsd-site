@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { useSearchParams } from 'react-router'
 import { categories, products, type Product } from '../data/products'
 import { Tile } from '../components/ProductBits'
@@ -25,6 +25,14 @@ export default function Shop() {
   const sort = (q.get('sort') as Sort) in sorts ? (q.get('sort') as Sort) : 'edit'
   useSeo('Shop | bolapsd', 'League polos, jerseys, tracksuits, Emberline, Sweat and accessories by BOLAPSD.')
 
+  // On a phone the row of categories scrolls; keep the chosen one in view.
+  const cats = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const row = cats.current!
+    const b = row.querySelector<HTMLElement>('[aria-pressed="true"]')
+    if (b) row.scrollTo({ left: b.offsetLeft - (row.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' })
+  }, [cat])
+
   const set = (k: string, v: string | null) => {
     const n = new URLSearchParams(q)
     if (v) n.set(k, v)
@@ -49,7 +57,7 @@ export default function Shop() {
     <main id="main" className="shop" data-light={(cat === 'all' || !list[0] ? [0.7, 0.03, 0.06] : lightFor(list[0])).join(' ')} data-power="0.75">
       <Title text={title} key={title} />
       <div className="shop-bar">
-        <div className="shop-cats seg" role="group" aria-label="Category">
+        <div className="shop-cats seg" ref={cats} role="group" aria-label="Category">
           {[{ id: 'all', label: 'All' }, { id: 'new', label: 'New' }, ...categories].map((c) => (
             <button key={c.id} type="button" aria-pressed={cat === c.id} onClick={() => set('c', c.id === 'all' ? null : c.id)}>
               {c.label}

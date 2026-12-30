@@ -4,7 +4,7 @@ import { rip } from './sound'
 
 /** Tape wraps the product, tightens into a parcel, and the parcel is pulled into the bag. */
 export function sealToBag(from: Element | null) {
-  const bag = document.getElementById('bag-button')
+  const bag = Array.from(document.querySelectorAll<HTMLElement>('[data-bag]')).find((b) => b.offsetParent || b.getClientRects().length)
   if (!from || !bag || getPrefs().still) return
   const src = from.querySelector<HTMLElement>('.is-front canvas, canvas, img')
   if (!src) return

@@ -29,27 +29,30 @@ const jobs = Object.entries(assets)
 const worker = async () => {
   for (let j = jobs.shift(); j; j = jobs.shift()) {
     const [id, a] = j
+    // The stitching scene goes close enough to need a bigger one.
+    const sizes = id === 'redD' ? [480, 960, 1600, 2200] : [480, 960, 1600]
     try {
       if (map[id] && !force) {
-        await access(`public/media/${id}-1600.${map[id]}`)
+        await Promise.all(sizes.map((w) => access(`public/media/${id}-${w}.${map[id][w]}`)))
         continue
       }
     } catch {
       /* listed but missing: fetch it again */
     }
     try {
-      let ext
-      // The stitching scene goes close enough to need a bigger one.
-      for (const w of id === 'redD' ? [480, 960, 1600, 2200] : [480, 960, 1600]) {
+      const have = {}
+      for (const w of sizes) {
         const r = await fetch(url(a, w), { headers: { Accept: 'image/webp,image/*' } })
         if (!r.ok) throw new Error(`HTTP ${r.status}`)
-        ext = EXT[r.headers.get('content-type')?.split(';')[0]]
+        // The server picks the smaller format for each size, so one photograph can come in two.
+        const ext = EXT[r.headers.get('content-type')?.split(';')[0]]
         if (!ext) throw new Error('not an image')
         const data = Buffer.from(await r.arrayBuffer())
         bytes += data.length
         await writeFile(`public/media/${id}-${w}.${ext}`, data)
+        have[w] = ext
       }
-      map[id] = ext
+      map[id] = have
       got++
       console.log('saved', id)
     } catch (e) {

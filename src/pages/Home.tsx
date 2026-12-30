@@ -6,7 +6,7 @@ import { CloseUp } from '../components/home/CloseUp'
 import { Reel } from '../components/home/Reel'
 import { Fitting } from '../components/Fitting'
 import { Years } from '../components/home/Years'
-import { Beat } from '../components/home/Beat'
+import { SprayWall } from '../components/home/SprayWall'
 import { Chapters } from '../components/home/Chapters'
 import { Basement } from '../components/home/Basement'
 
@@ -26,7 +26,7 @@ export default function Home() {
       <Years />
       <Reel />
       <Basement />
-      <Beat />
+      <SprayWall />
       <Chapters />
     </main>
   )

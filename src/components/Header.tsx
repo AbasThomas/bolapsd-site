@@ -42,7 +42,7 @@ export function Header() {
         <button type="button" onClick={openMenu}>
           Menu
         </button>
-        <button type="button" onClick={openBag} id="bag-button" className="head-bag" aria-label={`Bag, ${n} ${n === 1 ? 'item' : 'items'}`}>
+        <button type="button" onClick={openBag} data-bag className="head-bag" aria-label={`Bag, ${n} ${n === 1 ? 'item' : 'items'}`}>
           Bag <b>{n}</b>
         </button>
       </nav>

@@ -1,0 +1,217 @@
+/* ---------- The spray wall ---------- */
+.wall {
+  position: relative;
+  height: 100svh;
+  min-height: 640px;
+  overflow: hidden;
+  background: #000;
+  user-select: none;
+  cursor: none;
+}
+.wall > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* The scene comes out of the dark at the top and goes back to it below. */
+.wall::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#000, transparent 16%, transparent 86%, rgb(0 0 0 / 0.7));
+  pointer-events: none;
+}
+.wall-hit {
+  position: absolute;
+  left: 65.5%;
+  top: 47%;
+  width: min(80svh, 54vw);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+}
+.wall-text {
+  position: absolute;
+  z-index: 2;
+  left: var(--pad);
+  top: 47%;
+  translate: 0 -50%;
+  width: min(33vw, 560px);
+  display: grid;
+  gap: 22px;
+  pointer-events: none;
+}
+.wall-text h2 {
+  font-size: clamp(3rem, 6.6vw, 7.6rem);
+  font-weight: 480;
+  font-stretch: 112%;
+  line-height: 0.88;
+  letter-spacing: -0.035em;
+}
+.wall-text p {
+  max-width: 34ch;
+  font-size: 1.12rem;
+}
+.wall-dock {
+  position: absolute;
+  z-index: 3;
+  left: var(--pad);
+  right: calc(var(--pad) + 80px);
+  bottom: clamp(16px, 2.6vw, 34px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+  cursor: auto;
+}
+.caps {
+  display: flex;
+  gap: 8px;
+}
+/* Six caps, seen from above */
+.caps button {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, rgb(0 0 0 / 0.65) 0 9%, transparent 10%),
+    radial-gradient(circle at 36% 30%, rgb(255 255 255 / 0.55), transparent 42%),
+    radial-gradient(circle at 50% 50%, transparent 40%, rgb(0 0 0 / 0.32) 42% 46%, transparent 48%),
+    var(--c);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.6);
+  transition:
+    scale 0.35s var(--snap),
+    box-shadow 0.25s;
+}
+.caps button:hover {
+  scale: 1.08;
+}
+.caps button[aria-pressed='true'] {
+  scale: 1.1;
+  box-shadow:
+    0 0 0 3px #000,
+    0 0 0 5.5px #f4f2ee,
+    0 0 34px var(--c);
+}
+.wall-do {
+  display: flex;
+  gap: 10px;
+  margin-left: auto;
+}
+.wall-said {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 14px);
+  font: 480 1.15rem/1.2 var(--display);
+}
+.btn:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+/* The can in the hand */
+.can {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.can[data-on='true'] {
+  opacity: 1;
+}
+.can i {
+  position: absolute;
+  left: 20px;
+  top: 12px;
+  width: 58px;
+  height: 168px;
+  rotate: -24deg;
+  transform-origin: 0 0;
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 0.5), rgb(255 255 255 / 0.55) 24%, transparent 44%, rgb(0 0 0 / 0.55)) 0 0 / 100% 100%,
+    linear-gradient(var(--paint) 0 24px, #26262a 24px 30px, #c9c9cd 30px 46px, #1b1b1e 46px 50px, var(--paint) 50px 146px, #c9c9cd 146px);
+  clip-path: polygon(36% 0, 64% 0, 64% 24px, 78% 30px, 100% 50px, 100% 97%, 94% 100%, 6% 100%, 0 97%, 0 50px, 22% 30px, 36% 24px);
+  filter: drop-shadow(10px 16px 14px rgb(0 0 0 / 0.7));
+  transition: translate 0.12s;
+}
+.can b {
+  position: absolute;
+  left: -50px;
+  top: -50px;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.5);
+  scale: 0.5;
+  opacity: 0.8;
+  transition: scale 0.25s var(--snap);
+}
+.wall[data-spraying] .can b {
+  scale: 1;
+  opacity: 0.35;
+}
+.wall[data-spraying] .can i {
+  translate: 1px 3px;
+}
+@media (max-width: 899px) {
+  .wall {
+    height: 100svh;
+    min-height: 700px;
+    cursor: auto;
+  }
+  .wall-hit {
+    left: 50%;
+    top: 46%;
+    width: 86vw;
+    touch-action: none;
+  }
+  .wall[data-shape='wordmark'] .wall-hit {
+    width: 94vw;
+    aspect-ratio: 2;
+  }
+  .wall-text {
+    top: 0;
+    translate: none;
+    right: var(--pad);
+    width: auto;
+    padding-top: 7svh;
+    gap: 10px;
+  }
+  .wall-text h2 {
+    font-size: 11.4vw;
+  }
+  .wall-text p {
+    font-size: 0.98rem;
+    max-width: 44ch;
+  }
+  .wall-dock {
+    right: var(--pad);
+    bottom: 84px;
+    gap: 16px;
+  }
+  .caps {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .caps button {
+    width: 48px;
+    height: 48px;
+  }
+  .wall-dock .seg,
+  .wall-do {
+    width: 100%;
+  }
+  .wall-do .btn {
+    flex: 1;
+    padding-inline: 12px;
+  }
+  .wall-said {
+    left: 0;
+    right: auto;
+    top: calc(100% + 14px);
+    bottom: auto;
+  }
+}

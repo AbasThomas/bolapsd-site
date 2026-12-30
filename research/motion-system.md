@@ -22,7 +22,7 @@ One idea: **the whole app is a dark studio with one light.** The light moves, ch
 | The years | Scrolls | Flight past dated posters and pictures, 2023 to 2026; the lamp changes with each year |
 | Lookbook doors | Scrolls, points at a door | Five slits of light, one per set, widen into doors and open in turn. Each leads to its set |
 | Basement | Scrolls | Lift doors with the name across them part onto the party. Lamps and picture move on the beat; then the crowd, the line, the film and the posters |
-| Beat | Presses play, paints pads, opens the filter | The emblem's ring is a 16-step machine with six instruments and a chord walk over four bars. Kick sends a wave out, clap knocks the light, each bar changes the lamp. Stops when you leave |
+| Spray wall | Holds and drags, picks a colour, peels | A stencil of the official logo is taped to a dark wall. Paint builds up, shines and runs; peeling the sheet leaves the visitor's own mark, which can be saved as a picture |
 | Shop | Hovers | The room turns that piece's colour, the others dim, the shirt turns to its back |
 | Product | Drags, scrolls | Full-screen stage with the name behind the piece. Then the camera goes round it, one published fact at a time, and ends on the next piece |
 | Lookbook page | Scrolls | A corridor of prints that lean with speed; the light changes with each set |
@@ -32,6 +32,14 @@ One idea: **the whole app is a dark studio with one light.** The light moves, ch
 | Add to bag | Presses the button | The piece is taped into a parcel and pulled into the bag |
 
 ## Phones
+
+All phone layout lives in `src/styles/mobile.css`, loaded last.
+
+- One bar at the bottom (`Dock.tsx`): Shop, Fitting, Menu, Bag, with the sound button beside it. The page you are on is lit by the lamp colour.
+- Every scene keeps `--dock` free at the bottom, so no control sits under the bar. New scenes must do the same.
+- On a product page the buying bar takes the bar's place while you read down, and steps up when you scroll back.
+- Quick look and the bag come up from the bottom. Pull the top edge down to close them.
+- Menu: tap a line, or run a finger down the list and let go.
 
 Native scrolling, no torch or pointer label. Timeline pictures sit above the words, lookbooks are swipe strips, the wordmark sits above his head.
 
@@ -62,6 +70,5 @@ Off until the visitor presses the button in the corner, which is always there. A
 | Struck metal, long pass overhead | Emblem touched, emblem passed through |
 | Tape | Add to bag |
 | The party, muffled until the lift doors open | Basement; fades out before the film |
-| Room tone | Quietly under everything; steps back for the beat machine |
-
-The beat machine plays whenever Play is pressed, whatever the setting.
+| Room tone | Quietly under everything; steps back while a film plays |
+| Spray hiss, and the ball in the can | Spraying, changing colour |

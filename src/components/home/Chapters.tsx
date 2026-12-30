@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { lenis } from '../../lib/scroll'
 
 /* The data-chapter names on the page, in order. */
-const names = ['Opening', 'Pieces', 'Close up', 'Fitting room', 'Emblem', 'Lookbook', 'Basement', 'Beat']
+const names = ['Opening', 'Pieces', 'Close up', 'Fitting room', 'Emblem', 'Lookbook', 'Basement', 'Spray wall']
 
 /** Scene marks at the edge of the screen. Hover for the name, press to cut to it. */
 export function Chapters() {

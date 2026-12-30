@@ -1,92 +1,453 @@
 {
-  "locker6": "webp",
-  "locker1": "webp",
-  "wordmark": "webp",
-  "bird": "webp",
-  "tape": "webp",
-  "lockerPants": "webp",
-  "stairs4": "webp",
-  "stairs3": "webp",
-  "stairs6": "webp",
-  "stairs8": "webp",
-  "select1": "webp",
-  "select2": "webp",
-  "trophy": "jpg",
-  "poster2024": "jpg",
-  "poster2026": "webp",
-  "basementStage": "webp",
-  "crowd": "jpg",
-  "boxes": "jpg",
-  "poster2025": "webp",
-  "summer0": "webp",
-  "summer1": "webp",
-  "summer2": "webp",
-  "summer3": "webp",
-  "redB": "webp",
-  "redF": "webp",
-  "whiteF": "jpg",
-  "whiteB": "jpg",
-  "blackF": "webp",
-  "whiteM": "webp",
-  "whiteN": "webp",
-  "blackB": "webp",
-  "tripleF": "webp",
-  "blackD": "jpg",
-  "tripleB": "webp",
-  "blueF": "jpg",
-  "blueM": "webp",
-  "redD": "jpg",
-  "greenF": "jpg",
-  "greenB": "webp",
-  "blueN": "webp",
-  "greenM": "webp",
-  "greenO": "webp",
-  "pinkF": "webp",
-  "greenN": "webp",
-  "divisionF": "webp",
-  "divisionB": "webp",
-  "eagleF": "webp",
-  "eagleB": "webp",
-  "eagleM": "webp",
-  "trackF": "webp",
-  "trackB": "webp",
-  "matureF": "jpg",
-  "jacketH": "webp",
-  "jacketF": "jpg",
-  "meshF": "webp",
-  "coreF": "webp",
-  "meshJ": "webp",
-  "afterF": "webp",
-  "tankF": "webp",
-  "velocityF": "webp",
-  "emTopF": "webp",
-  "emDress": "webp",
-  "meshL": "jpg",
-  "emTopB": "jpg",
-  "emShorts": "webp",
-  "emBlackF": "webp",
-  "emBlackB": "webp",
-  "emRedB": "webp",
-  "glacier": "webp",
-  "emRedF": "webp",
-  "reflective": "jpg",
-  "hybrid": "jpg",
-  "blueSet": "webp",
-  "pinkJacket": "webp",
-  "briefs": "webp",
-  "capBlack": "webp",
-  "capBlackM": "webp",
-  "capRed": "jpg",
-  "capGrey": "webp",
-  "capRedD": "webp",
-  "capBurgundy": "jpg",
-  "beanieBlack": "webp",
-  "beanieYellow": "webp",
-  "capCoffee": "jpg",
-  "belt1": "webp",
-  "beaniePink": "webp",
-  "belt2": "webp",
-  "cuffSilver": "webp",
-  "belt3": "webp",
-  "cuffGold": "webp"
+  "wordmark": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "bird": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "tape": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "locker1": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "locker6": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "lockerPants": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "stairs3": {
+    "480": "jpg",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "stairs4": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "stairs6": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "stairs8": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "select1": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "select2": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "basementStage": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "poster2025": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "poster2026": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "poster2024": {
+    "480": "jpg",
+    "960": "jpg",
+    "1600": "jpg"
+  },
+  "trophy": {
+    "480": "jpg",
+    "960": "jpg",
+    "1600": "jpg"
+  },
+  "crowd": {
+    "480": "jpg",
+    "960": "jpg",
+    "1600": "jpg"
+  },
+  "boxes": {
+    "480": "jpg",
+    "960": "jpg",
+    "1600": "jpg"
+  },
+  "summer0": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "summer1": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "summer2": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "summer3": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "redF": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "redB": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "redD": {
+    "480": "webp",
+    "960": "jpg",
+    "1600": "jpg",
+    "2200": "jpg"
+  },
+  "whiteF": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "jpg"
+  },
+  "whiteB": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "jpg"
+  },
+  "whiteM": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "whiteN": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "blackF": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "blackB": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "blackD": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "jpg"
+  },
+  "tripleF": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "tripleB": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "blueF": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "jpg"
+  },
+  "blueM": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "blueN": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "greenF": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "jpg"
+  },
+  "greenB": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "greenM": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "greenN": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "greenO": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "pinkF": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "matureF": {
+    "480": "jpg",
+    "960": "jpg",
+    "1600": "jpg"
+  },
+  "divisionF": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "divisionB": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "eagleB": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "eagleF": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "eagleM": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "trackF": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "trackB": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "jacketH": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "jacketF": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "jpg"
+  },
+  "meshF": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "meshL": {
+    "480": "jpg",
+    "960": "webp",
+    "1600": "jpg"
+  },
+  "meshJ": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "coreF": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "afterF": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "tankF": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "velocityF": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "emDress": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "emTopF": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "emTopB": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "jpg"
+  },
+  "emShorts": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "emBlackF": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "emBlackB": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "emRedF": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "emRedB": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "glacier": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "reflective": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "jpg"
+  },
+  "hybrid": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "jpg"
+  },
+  "blueSet": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "pinkJacket": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "briefs": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "capBlack": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "capBlackM": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "capRed": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "jpg"
+  },
+  "capRedD": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "capGrey": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "capBurgundy": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "jpg"
+  },
+  "capCoffee": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "jpg"
+  },
+  "beanieBlack": {
+    "480": "jpg",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "beanieYellow": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "beaniePink": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "belt1": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "belt2": {
+    "480": "webp",
+    "960": "jpg",
+    "1600": "webp"
+  },
+  "belt3": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "cuffSilver": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  },
+  "cuffGold": {
+    "480": "webp",
+    "960": "webp",
+    "1600": "webp"
+  }
 }

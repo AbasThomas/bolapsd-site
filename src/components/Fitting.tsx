@@ -290,7 +290,7 @@ export function Fitting({ start, heading = 'h2' }: { start?: string; heading?: '
             </button>
             {buy.length > 0 && (
               <button type="button" className="btn btn-full" onClick={add} disabled={busy}>
-                Add {buy.length === look.length ? 'the look' : buy.length === 1 ? 'the one in stock' : 'the two in stock'}, {money(sum.sum, sum.currency)}
+                Add {buy.length === look.length ? 'the look' : `${buy.length} of ${look.length}`}, {money(sum.sum, sum.currency)}
               </button>
             )}
           </div>

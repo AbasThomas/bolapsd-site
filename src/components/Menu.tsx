@@ -1,4 +1,6 @@
-import { useState } from 'react'
+import { useRef, useState, type PointerEvent } from 'react'
+import { useLocation } from 'react-router'
+import { pluck } from '../lib/sound'
 import { Sheet } from './Sheet'
 import { useGo } from './Transition'
 import { Img } from './Media'
@@ -18,7 +20,24 @@ const lines: { to: string; label: string; image: AssetId }[] = [
 /** Five words in the dark. The one you reach for stretches and its picture is projected behind. */
 export function Menu({ open, onClose }: { open: boolean; onClose: () => void }) {
   const go = useGo()
+  const { pathname } = useLocation()
   const [on, setOn] = useState(1)
+  // Opens on the page you are looking at.
+  const [was, setWas] = useState(open)
+  if (open !== was) {
+    setWas(open)
+    if (open) setOn(Math.max(0, lines.findIndex((l) => l.to !== '/' && pathname.startsWith(l.to))))
+  }
+  /** Touch: run a finger down the list, let go on the one you want. */
+  const slide = useRef<{ from: number; at: number; moved: boolean } | null>(null)
+  const over = (e: PointerEvent) => {
+    const a = (document.elementFromPoint(e.clientX, e.clientY) ?? document.body).closest('.menu-lines a') ?? document.elementFromPoint(innerWidth * 0.12, e.clientY)?.closest('.menu-lines a')
+    return a ? Array.from(a.parentElement!.children).indexOf(a) : -1
+  }
+  const leave = (to: string) => {
+    onClose()
+    go(to)
+  }
   const prefs = usePrefs()
   return (
     <Sheet open={open} onClose={onClose} label="Menu" className="menu" exit={520}>
@@ -28,7 +47,34 @@ export function Menu({ open, onClose }: { open: boolean; onClose: () => void }) 
       <button type="button" className="menu-close" onClick={onClose}>
         Close
       </button>
-      <nav className="menu-lines" aria-label="Main">
+      <nav
+        className="menu-lines"
+        aria-label="Main"
+        onPointerDown={(e) => {
+          if (e.pointerType === 'mouse') return
+          const i = over(e)
+          slide.current = { from: e.clientY, at: i, moved: false }
+          if (i >= 0) setOn(i)
+        }}
+        onPointerMove={(e) => {
+          const s = slide.current
+          if (!s) return
+          if (Math.abs(e.clientY - s.from) > 12) s.moved = true
+          const i = over(e)
+          if (i < 0 || i === s.at) return
+          s.at = i
+          pluck(0.25)
+          setOn(i)
+        }}
+        onPointerUp={(e) => {
+          const s = slide.current
+          slide.current = null
+          // A plain tap is left to the link itself.
+          if (s?.moved && over(e) >= 0) leave(lines[s.at].to)
+        }}
+        onPointerCancel={() => (slide.current = null)}
+        onClickCapture={(e) => slide.current?.moved && e.preventDefault()}
+      >
         {lines.map((l, i) => (
           <a
             key={l.to}
@@ -40,8 +86,7 @@ export function Menu({ open, onClose }: { open: boolean; onClose: () => void }) 
             onClick={(e) => {
               if (e.metaKey || e.ctrlKey || e.shiftKey) return
               e.preventDefault()
-              onClose()
-              go(l.to)
+              leave(l.to)
             }}
           >
             <span>{l.label}</span>

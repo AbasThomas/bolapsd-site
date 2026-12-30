@@ -32,5 +32,5 @@ export const setLight = (c: RGB) => set(c)
 
 let hit: (v: number) => void = () => {}
 export const onPulse = (f: (v: number) => void) => void (hit = f)
-/** A knock on the light, 0 to 1. Used by the drums. */
+/** A knock on the light, 0 to 1. For anything that hits the room. */
 export const pulse = (v: number) => hit(v)

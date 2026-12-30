@@ -48,7 +48,7 @@ export function Poster({ text, className = '', tall = 0.62 }: { text: string; cl
       el.append(probe)
       const m = spans.map((s) => [at(s.textContent, 60), at(s.textContent, 150)])
       // As big as the longest line allows, without making the block too tall.
-      const size = Math.min((w / Math.max(...m.map((x) => x[0] * 0.55 + x[1] * 0.45))) * 100, (innerHeight * tall) / (spans.length * 0.86))
+      const size = Math.min((w / Math.max(...m.map((x) => x[0] * 0.55 + x[1] * 0.45))) * 100, (innerHeight * (parseFloat(getComputedStyle(el).getPropertyValue('--tall')) || tall)) / (spans.length * 0.86))
       el.style.fontSize = size + 'px'
       spans.forEach((s) => {
         // Widest setting of the letters that still fits the line.

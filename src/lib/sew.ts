@@ -33,9 +33,11 @@ void main(){
  float gone=0.,front=0.;
  bool line=u.y>.418&&(u.x>.9||u.y>.452);
  float d=2.,k=0.;
- if(in4(u,b0)&&!line){k=when(u,b0,22.);d=done.x;}
+ bool patch=u.x>.532&&u.x<.75&&u.y>.385&&u.y<.512; // the black placket patch is part of the cloth, not thread
+ if(patch){}
+ else if(in4(u,b0)&&!line){k=when(u,b0,22.);d=done.x;}
  else if(in4(u,b1)){k=when(u,b1,30.);d=done.y;}
- else if(in4(u,b2)&&line&&!(u.x<.735&&u.y<.512)){k=when(u,b2,54.);d=done.z;}
+ else if(in4(u,b2)&&line){k=when(u,b2,54.);d=done.z;}
  if(d<1.&&k>d){
   float m=thread(u);vec2 r=vec2(.0032,.0022);
   m=max(m,max(max(thread(u+r*vec2(1.,0.)),thread(u-r*vec2(1.,0.))),max(thread(u+r*vec2(0.,1.)),thread(u-r*vec2(0.,1.)))));

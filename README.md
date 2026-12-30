@@ -65,11 +65,11 @@ Photographs, logos and names belong to BOLAPSD and the credited photographers an
 
 ## The home scenes
 
-In order: opening, pieces, the polo being sewn, fitting room, emblem and years, lookbook doors, Basement, beat machine. Order is set in `src/pages/Home.tsx`.
+In order: opening, pieces, the polo being sewn, fitting room, emblem and years, lookbook doors, Basement, spray wall. Order is set in `src/pages/Home.tsx`.
 
 - Fitting room pieces: the `rails` list at the top of `src/components/Fitting.tsx`. It also has its own page at `/fitting`; add `?body=<product slug>` to open it on a top.
 - Years and their pictures: the `things` list in `src/components/home/Years.tsx`.
-- Beat patterns: `src/lib/drums.ts`.
+- Spray wall: paint colours and stencils are at the top of `src/components/home/SprayWall.tsx`; the paint itself is `src/lib/wall.ts`.
 - The stitching: positions on the photograph are the `sewn` boxes in `src/lib/sew.ts`; the camera path is the timeline in `src/components/home/CloseUp.tsx`.
 - Product page: `src/pages/Product.tsx`; the camera tour is `src/components/Tour.tsx`, built from each product's `details`, `fit` and back photograph. Add details in `src/data/products.ts` and the tour gets longer by itself.
 - Sounds: `src/lib/sound.ts`. Buttons and controls: `src/styles/controls.css`.

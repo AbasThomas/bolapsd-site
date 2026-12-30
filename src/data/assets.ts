@@ -171,13 +171,19 @@ export type AssetId = keyof typeof assets
 /** A registered id, or the URL of a dropped-in file. */
 export type MediaRef = AssetId | `drop:${string}`
 
-const localMap = local as Record<string, string>
+/** Which sizes of each photograph are in public/media, and the format each one came in. */
+const localMap = local as Record<string, Record<string, string>>
 
 export const getAsset = (id: AssetId): Asset => assets[id]
 
 export function mediaUrl(id: AssetId, width: number): string {
-  const ext = localMap[id]
-  if (ext) return `/media/${id}-${width <= 480 ? 480 : width <= 960 ? 960 : width > 1700 && id === 'redD' ? 2200 : 1600}.${ext}`
+  const have = localMap[id]
+  if (have) {
+    const sizes = Object.keys(have).map(Number).sort((a, b) => a - b)
+    // 1600 is enough for everything but the stitching scene, which goes very close.
+    const size = sizes.find((s) => s >= Math.min(width, width > 1700 && id === 'redD' ? 2200 : 1600)) ?? sizes[sizes.length - 1]
+    return `/media/${id}-${size}.${have[size]}`
+  }
   const a: Asset = assets[id]
   if (a.file.startsWith(SUB)) {
     return `https://substackcdn.com/image/fetch/w_${width},c_limit,f_auto,q_auto:good/${encodeURIComponent(a.file)}`

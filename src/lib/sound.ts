@@ -220,7 +220,7 @@ export function machine(speed: number) {
 let hum: { g: GainNode; f: BiquadFilterNode } | null = null
 let hushed = false
 const level = () => (on() && !hushed ? 0.03 : 0)
-/** Air in the studio. Runs while sound is on, steps back for the beat machine. */
+/** Air in the studio. Runs while sound is on, steps back while a film plays. */
 export function tide() {
   if (!hum) {
     if (!on()) return
@@ -314,4 +314,40 @@ export function party(loud: number, open: number) {
 export const beat = () => {
   const t = club && club.next && on() ? club.g.context.currentTime - club.start : performance.now() / 1000
   return (((t / BEAT) % 1) + 1) % 1
+}
+
+/* The can: a held hiss, and the ball inside when it is shaken. */
+let nozzle: { g: GainNode; f: BiquadFilterNode } | null = null
+export function hiss(force: number) {
+  if (!on() || force <= 0) {
+    nozzle?.g.gain.setTargetAtTime(0, nozzle.g.context.currentTime, 0.03)
+    return
+  }
+  const r = get()
+  if (!nozzle) {
+    const g = r.c.createGain()
+    g.gain.value = 0
+    const f = r.c.createBiquadFilter()
+    f.type = 'bandpass'
+    f.frequency.value = 5200
+    f.Q.value = 0.7
+    const n = r.c.createBufferSource()
+    n.buffer = r.noise
+    n.loop = true
+    n.connect(f).connect(g).connect(r.out)
+    n.start()
+    nozzle = { g, f }
+  }
+  nozzle.g.gain.setTargetAtTime(0.13 * force, r.c.currentTime, 0.02)
+  nozzle.f.frequency.setTargetAtTime(4700 + Math.random() * 1100, r.c.currentTime, 0.05)
+}
+export function rattle() {
+  if (!on()) return
+  const r = get()
+  ;[0, 0.07, 0.15, 0.21, 0.3].forEach((d, i) => {
+    const t = r.c.currentTime + d
+    const f = 2300 + (i % 2) * 700
+    tone(r, t, f, f * 0.97, 0.05, voice(r, t, 0.09, 0.001, 0.06, 0.25), 0.06, 'triangle')
+    air(r, t, 'bandpass', 4200, 3600, 0.02, 3, voice(r, t, 0.14, 0.001, 0.025, 0.2), 0.03)
+  })
 }

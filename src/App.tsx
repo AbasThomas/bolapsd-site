@@ -8,6 +8,7 @@ import { Sheet } from './components/Sheet'
 import { BagContents } from './components/BagContents'
 import { QuickLook } from './components/QuickLook'
 import { Stage } from './components/Stage'
+import { Dock } from './components/Dock'
 import { SoundButton } from './components/SoundButton'
 import { SelectBox } from './components/SelectBox'
 import { UiContext, type Ui } from './components/ui'
@@ -115,6 +116,7 @@ export default function App() {
         </Sheet>
         <QuickLook slug={quick} onClose={closeQuick} />
         <SelectBox />
+        <Dock />
         <SoundButton />
       </TransitionProvider>
     </UiContext.Provider>
